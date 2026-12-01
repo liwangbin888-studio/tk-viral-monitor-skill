@@ -1,0 +1,91 @@
+{
+  "version": "2026-11-07-publication-window-cumulative-v1",
+  "status": "confirmed",
+  "earliest_start_date": "2026-11-06",
+  "timezone": "Asia/Shanghai",
+  "category": "女装",
+  "category_scope": {
+    "priority": [
+      "女士上衣",
+      "连衣裙",
+      "半身裙"
+    ],
+    "excluded_category_terms": [
+      "内衣",
+      "内裤",
+      "文胸",
+      "胸罩",
+      "塑身衣",
+      "束身衣",
+      "lingerie",
+      "underwear",
+      "undergarments",
+      "bra",
+      "bras",
+      "bralette",
+      "bralettes",
+      "panties",
+      "shapewear"
+    ],
+    "mixed_parent_categories": [
+      "女装与女士内衣",
+      "Women's Clothing & Underwear",
+      "Womenswear & Underwear"
+    ]
+  },
+  "target_skus": "all_qualified",
+  "qualification": {
+    "metric": "cumulative_video_views",
+    "window_hours_after_publication": 72,
+    "minimum_views": 50000,
+    "comparison": ">",
+    "threshold_inclusive": false
+  },
+  "window_basis": "observed_snapshot_time_within_elapsed_time_since_publication",
+  "require_baseline_snapshot": false,
+  "require_endpoint_snapshot": true,
+  "require_tiktok_original_verification": true,
+  "sources": [
+    "特看网页",
+    "FastMoss网页",
+    "TikTok原视频页"
+  ],
+  "browser": "existing_chrome_only",
+  "tabcut_openapi_allowed": false,
+  "media_download_required": false,
+  "activation": "资格规则自 2026-11-07 生效，定时监测暂停，支持手动执行。",
+  "confirmed_on": "2026-11-07",
+  "manual_runs_allowed": true,
+  "growth_qualification_independent_of_content_status": true,
+  "candidate_analysis_requires_explicit_authorization": true,
+  "video_dedupe_key": "video_id",
+  "sku_dedupe_key": "product_id",
+  "metrics_require_provenance": true,
+  "product_gmv_reference": {
+    "enabled": true,
+    "source_priority": [
+      "FastMoss商品详情页",
+      "特看商品详情页"
+    ],
+    "capture_fields": [
+      "product_id",
+      "value",
+      "currency",
+      "period",
+      "sales",
+      "units",
+      "per_day",
+      "average_sale",
+      "video_sales",
+      "captured_at",
+      "source"
+    ],
+    "missing_value": "商品GMV待补，不阻塞视频收录",
+    "attribution_rule": "商品或关联渠道GMV不得称为单视频归因GMV、独立颜色尺码变体GMV或未来预计GMV；只有平台明确提供同视频归因GMV，或另有可审计预测模型和输入数据时才可填写视频预计GMV",
+    "destination_field": "商品点击或成交指标",
+    "period_rule": "保留平台显示周期；未标注则写统计区间未标，不自行推断"
+  },
+  "metrics_snapshot_semantics": "qualify only from a timestamped cumulative video-view observation captured within 72 hours after publication; never substitute a later current value or product aggregate",
+  "missing_media_policy": "continue with bounded evidence; no invented unseen content",
+  "qualification_priority_note": "Single publication-window rule: cumulative video views strictly greater than 50000 at an observed snapshot within 72 hours after publication"
+}
