@@ -22,9 +22,10 @@ python3 -m venv .venv
 python -m pip install -r requirements.txt
 python -m unittest discover -s tests
 python scripts/media_analyzer.py --help
+python scripts/delivery_validation.py --help
 ~~~
 
-已有同名安装时，在该目录运行 git status，确认本地改动后用 git pull --ff-only 更新。Windows 用户也可让 Codex 按上面的安装指令完成操作；PowerShell 中虚拟环境的激活命令是 <code>.\.venv\Scripts\Activate.ps1</code>。需要从声音识别台词时，在该虚拟环境运行 <code>python -m pip install openai-whisper</code>，首次使用所选模型需要下载权重。素材文件放在独立工作目录中。
+已有同名安装时，在该目录运行 `git status`，确认本地改动后用 `git pull --ff-only` 更新。Windows 用户也可让 Codex 按上面的安装指令完成操作；若本机同时装有 Python 3.14，建议显式用 `py -3.13 -m venv .venv` 建环境。若 PowerShell 默认 `Restricted` 策略拦截 `.ps1` 脚本，可跳过激活直接用 `.\.venv\Scripts\python.exe` 运行脚本，并用 `lark-cli.cmd` 替代 `lark-cli`。需要自动化语音识别时，在该虚拟环境运行 `python -m pip install openai-whisper`，首次使用所选模型需要下载权重；多模态环境也可直接用 `ffmpeg` 导出音频核听。素材文件放在独立工作目录中。
 
 ## 二、第一次拆一条视频
 
@@ -64,13 +65,13 @@ python scripts/media_analyzer.py --assets /path/to/assets.ndjson --output-dir /p
 
 ## 四、需要飞书时怎样交付
 
-GitHub 授权用于安装 Skill，飞书授权用于读工作台、建文档和写表。每位成员在设备上配置 lark-cli，用有目标工作台权限的飞书账号登录。先用 <code>lark-cli auth status</code> 确认用户身份，再让 Codex 只读检查一条记录和目标字段。遇到缺少权限的提示时，按实际需要授权。登录凭据留在本机。
+GitHub 授权用于安装 Skill，飞书授权用于读工作台、建文档和写表。每位成员在设备上配置 lark-cli，用有目标工作台权限的飞书账号登录。先用 `lark-cli auth status`（Windows 受限 PowerShell 用 `lark-cli.cmd auth status`）确认用户身份，再让 Codex 只读检查一条记录和目标字段。遇到缺少权限的提示时，按实际需要授权。登录凭据留在本机。
 
 **可以直接发给 Codex 的任务指令**
 
-> 用 tk-viral-monitor 处理【飞书工作台链接】里【提交日期】、状态为「待拆解」的记录。先核对视频链接和记录 ID，逐条拆解。每条创建一份原生中文飞书文档，把文档链接和摘要写回对应记录，再回读核对。已有报告则沿用原文档补充。最后给我已完成、待补素材和写回失败的实际数量。
+> 用 tk-viral-monitor 处理【飞书工作台链接】里【提交日期】、状态为「待拆解」的记录。先核对视频链接和记录 ID，逐条拆解。每条创建一份原生中文飞书文档并嵌入关键帧拼图，把文档链接和摘要写回对应记录，再回读核对。已有报告则沿用原文档补充。最后给我已完成、待补素材和写回失败的实际数量。
 
-详细报告放在飞书文档。工作台保留链接、摘要和状态。文档创建后先保存 URL，再回读标题、视频 ID 和截图。写表前重新核对源链接、已有报告及记录 ID。写入后回读该行，同时确认报告链接、摘要和任务状态。若云文档已经生成而写表失败，用原 URL 继续写回即可。[飞书命令和字段映射](../references/feishu.md)
+详细报告放在飞书文档，工作台保留链接、摘要和状态。使用 `lark-cli` 传递 `@file` / `--file` 时须先进入当前任务目录再传相对路径（团队协作可加 `--parent-token` 指定共享文件夹）。文档创建后先保存回执与 URL，再插入关键帧拼图并回读标题、视频 ID 和截图；写表前重新核对源链接、字段选项及记录 ID 并运行 `scripts/delivery_validation.py` 门禁，写入后立即回读该行确认无 `ignored_fields` 且内容完整。若云文档已生成而写表失败，沿用原 URL 继续写回即可。[飞书命令和字段映射](../references/feishu.md)
 
 ## 五、第一次交付的验收与排错
 
@@ -78,6 +79,7 @@ GitHub 授权用于安装 Skill，飞书授权用于读工作台、建文档和�
 | --- | --- |
 | 新会话找不到 Skill | 确认用户技能目录下是 tk-viral-monitor/SKILL.md，解压时没有多嵌套一层；重新开会话再调用 |
 | 缺少 av、PIL 或 numpy | 在安装目录激活创建的虚拟环境，再安装 requirements.txt；让 Codex 用同一个 Python 运行脚本 |
+| Windows 报 `.ps1` 禁止运行或 `lark-cli` 报 `--file must be a relative path` | 直接用 `.\.venv\Scripts\python.exe` 和 `lark-cli.cmd`；先 `cd` 到当前视频工作目录，再传 `./...` 或 `@./...` 相对路径 |
 | 有截图，台词为空或重复 | 检查原片有无可辨语音、Whisper 是否已装及 media-run.json 的警告。已有字幕可按原声核对；音乐和环境声按实际所听记录 |
 | 有播放量，没有评论正文或成交数据 | 报告注明样本缺失与指标来源。把当前累计播放、窗口内快照、商品 GMV 和单视频成交分开 |
 | 飞书报无权限或写错字段类型 | 检查登录身份、目标表编辑权限、实际字段 ID 及单选项。保留已建文档，修正后只重试未完成的步骤 |

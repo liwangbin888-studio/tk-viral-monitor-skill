@@ -8,7 +8,7 @@ import re
 POLICY = Path(__file__).resolve().parents[1] / 'config/monitoring-policy.json'
 
 def active():
-    return POLICY.is_file() and json.loads(POLICY.read_text()).get('status') == 'confirmed'
+    return POLICY.is_file() and json.loads(POLICY.read_text(encoding='utf-8')).get('status') == 'confirmed'
 
 def category_scope_issue(*categories):
     scope = json.loads(POLICY.read_text(encoding='utf-8')).get('category_scope', {})

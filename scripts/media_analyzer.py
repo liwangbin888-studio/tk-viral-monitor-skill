@@ -207,8 +207,8 @@ def main() -> int:
             model_loaded = True
             quality = audit_transcript(transcript, duration)
             video_dir.mkdir(parents=True, exist_ok=True)
-            (video_dir / "asr-raw.json").write_text(json.dumps(transcript, ensure_ascii=False, indent=2))
-            (video_dir / "asr-quality.json").write_text(json.dumps(quality, ensure_ascii=False, indent=2))
+            (video_dir / "asr-raw.json").write_text(json.dumps(transcript, ensure_ascii=False, indent=2), encoding="utf-8")
+            (video_dir / "asr-quality.json").write_text(json.dumps(quality, ensure_ascii=False, indent=2), encoding="utf-8")
             if quality["status"] == "needs_review":
                 warnings.append("ASR待复核，未用于台词或买卖痛点提取: " + ",".join(quality["reasons"]))
                 transcript = []
