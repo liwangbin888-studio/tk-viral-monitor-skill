@@ -4,18 +4,17 @@
 
 ## 一、新设备安装
 
-本仓库是私有的。每位成员用自己的 GitHub 账号打开仓库主页；看到 404 时，先请仓库所有者添加协作者，并接受邀请。如果网页可以打开而终端无法克隆，检查终端登录的 GitHub 账号。
+[下载 Skill 安装包](https://github.com/liwangbin888-studio/tk-viral-monitor-skill/releases/latest/download/tk-viral-monitor.zip)，将包内的 tk-viral-monitor 目录解压到 ~/.codex/skills/。也可以用下面的 Git 命令安装并获取更新。
 
 可以把下面这段直接发给新设备上的 Codex：
 
-> 请将 GitHub 私有仓库 liwangbin888-studio/tk-viral-monitor-skill 安装到我的 Codex 用户技能目录，目录名用 tk-viral-monitor。为它建立 Python 3.10 或更高版本的独立环境，安装 requirements.txt，运行仓库的单元测试，检查媒体分析脚本能否启动。告诉我实际通过了哪些检查。
+> 请将 GitHub 仓库 liwangbin888-studio/tk-viral-monitor-skill 安装到我的 Codex 用户技能目录，目录名用 tk-viral-monitor。为它建立 Python 3.10 或更高版本的独立环境，安装 requirements.txt，运行仓库的单元测试，检查媒体分析脚本能否启动。告诉我实际通过了哪些检查。
 
-也可以在 macOS 或 Linux 终端执行以下命令。下面使用 GitHub CLI 处理私有仓库的登录，首次使用先安装 Git、GitHub CLI 和 Python 3.10+。
+也可以在 macOS 或 Linux 终端执行以下命令。请先安装 Git 和 Python 3.10+。
 
 ~~~bash
-gh auth login --hostname github.com
 mkdir -p ~/.codex/skills
-gh repo clone liwangbin888-studio/tk-viral-monitor-skill ~/.codex/skills/tk-viral-monitor
+git clone https://github.com/liwangbin888-studio/tk-viral-monitor-skill.git ~/.codex/skills/tk-viral-monitor
 cd ~/.codex/skills/tk-viral-monitor
 python3 -m venv .venv
 . .venv/bin/activate
